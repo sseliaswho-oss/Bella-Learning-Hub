@@ -1683,7 +1683,7 @@ function problemWorkspace417(p,q){
  }
  add(box,'small','Your own working is saved separately. The final answer is checked below; working is not automatically graded.');
  if(prompt&&prompt.parentNode===h)h.insertBefore(box,prompt.nextSibling);
- if(q.day<=20||q.day>=20)box.open=true;if(q.day>=20){add(box,'small','Check: which operation matches the story? Is the final number reasonable? You can work on paper and record that below.');let l=add(box,'label'),c=add(l,'input');c.type='checkbox';c.checked=!!r.paper426;l.append(' I did the working on paper');c.onchange=()=>{r.paper426=c.checked;r.updatedAt=now();save()}}
+ box.open=true;if(q.day>=20){add(box,'small','Check: which operation matches the story? Is the final number reasonable? You can work on paper and record that below.');let l=add(box,'label'),c=add(l,'input');c.type='checkbox';c.checked=!!r.paper426;l.append(' I did the working on paper');c.onchange=()=>{r.paper426=c.checked;r.updatedAt=now();save()}}
 }
 const lessonPlanBefore417=lesson;
 lesson=function(p){let q=session?.qs?.[pos];lessonPlanBefore417(p);if(q&&q.day>=16&&session?.m?.j===1&&!session.review&&!feedback&&session.phase==='practice')problemWorkspace417(p,q)};
@@ -1916,7 +1916,7 @@ function dictationDelta426(expected,actual){
  let i=0,j=0,missing=[],extra=[];while(i<a.length||j<b.length){if(i<a.length&&j<b.length&&a[i]===b[j]){i++;j++}else if(i<a.length&&(j===b.length||d[i+1][j]>=d[i][j+1]))missing.push(a[i++]);else extra.push(b[j++])}return {missing,extra};
 }
 function arithmeticReview426(steps){
- let equations=[];for(let m of String(steps||'').matchAll(/(-?\d+(?:\.\d+)?)\s*([+−×÷*\/\-xX])\s*(-?\d+(?:\.\d+)?)\s*=\s*(-?\d+(?:\.\d+)?)/g)){
+ let equations=[];for(let line of String(steps||'').split(/[\n;；]+/)){let m=line.trim().match(/^(-?\d+(?:\.\d+)?)\s*([+−×÷*\/\-xX])\s*(-?\d+(?:\.\d+)?)\s*=\s*(-?\d+(?:\.\d+)?)$/);if(!m)continue;
   let a=Number(m[1]),b=Number(m[3]),c=Number(m[4]),op=m[2],v=op==='+'?a+b:op==='−'||op==='-'?a-b:['×','*','x','X'].includes(op)?a*b:b===0?NaN:a/b;
   equations.push({text:m[0],valid:Number.isFinite(v)&&Math.abs(v-c)<1e-8});
  }return equations;
